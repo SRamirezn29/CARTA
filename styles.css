@@ -1,0 +1,269 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Georgia", serif;
+  overflow-x: hidden;
+}
+
+.section {
+  min-height: 100vh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+}
+
+.section.active {
+  display: flex;
+}
+
+/* Sección de Amor */
+#love-section {
+  background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%);
+}
+
+/* Sección de Cumpleaños */
+#birthday-section {
+  background: linear-gradient(135deg, #fff5e6 0%, #ffe6f0 100%);
+}
+
+.container {
+  max-width: 800px;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+/* Tarjetas */
+.card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  padding: 3rem;
+  position: relative;
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #ffe0f0;
+}
+
+.card-header h1 {
+  font-size: 2.5rem;
+  color: #d63384;
+  margin-bottom: 1rem;
+}
+
+.hearts,
+.birthday-emojis {
+  font-size: 2rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.card-body {
+  line-height: 1.8;
+  color: #333;
+}
+
+.card-body p {
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.greeting {
+  font-style: italic;
+  color: #d63384;
+  font-size: 1.3rem !important;
+}
+
+.signature {
+  text-align: right;
+  font-style: italic;
+  margin-top: 2rem;
+  color: #d63384;
+}
+
+/* Botones */
+.next-button,
+.back-button {
+  display: block;
+  margin: 2rem auto 0;
+  padding: 1rem 3rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(135deg, #d63384 0%, #e91e63 100%);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(214, 51, 132, 0.3);
+}
+
+.next-button:hover,
+.back-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(214, 51, 132, 0.4);
+}
+
+.back-button {
+  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+  box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+}
+
+button {
+  background: #ff6b6b;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.1);
+  background: #ff5252;
+}
+
+/* Colibríes */
+.hummingbird {
+  position: absolute;
+  font-size: 2rem;
+  z-index: 5;
+  pointer-events: none;
+  animation: fly linear infinite;
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(100px, -50px) rotate(10deg);
+  }
+  50% {
+    transform: translate(200px, 0) rotate(-10deg);
+  }
+  75% {
+    transform: translate(100px, 50px) rotate(10deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+/* Cumpleaños específico */
+.birthday-header h1 {
+  color: #ff6b35;
+}
+
+.big-number {
+  font-size: 8rem;
+  font-weight: bold;
+  text-align: center;
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 1rem 0;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.birthday-wish {
+  text-align: center;
+  font-size: 1.3rem !important;
+  font-weight: bold;
+  color: #ff6b35;
+  padding: 1rem;
+  background: #fff5e6;
+  border-radius: 10px;
+  margin: 2rem 0 !important;
+}
+
+/* Confetti */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #ff6b35;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card {
+    padding: 2rem;
+  }
+
+  .card-header h1 {
+    font-size: 2rem;
+  }
+
+  .card-body p {
+    font-size: 1rem;
+  }
+
+  .big-number {
+    font-size: 5rem;
+  }
+
+  .hummingbird {
+    font-size: 1.5rem;
+  }
+}
